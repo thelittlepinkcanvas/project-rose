@@ -16,9 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (panel) panel.style.maxHeight = panel.scrollHeight + 'px';
   }
 
-  // Walk up through any open ancestor accordions and resize them to fit
-  // their new (bigger or smaller) content — this is what makes a book's
-  // height grow when you open a chapter inside it.
   function refreshAncestors(item) {
     let panel = item.parentElement ? item.parentElement.closest('.accordion-panel') : null;
     while (panel) {
