@@ -69,21 +69,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   bodyEl.appendChild(frag);
 
-  const recapModal = document.getElementById('recapModal');
-  const recapCloseBtn = document.getElementById('recapCloseBtn');
-  const recapText = document.getElementById('recapText');
-
-  if (chapter.recap) {
-    recapText.textContent = chapter.recap;
-    recapModal.classList.add('open');
-  }
-  recapCloseBtn.addEventListener('click', () => recapModal.classList.remove('open'));
-  recapModal.addEventListener('click', (e) => { if (e.target === recapModal) recapModal.classList.remove('open'); });
-
   const allIds = Object.keys(data.chapters).map(Number).sort((a, b) => a - b);
-  const currentIndex = allIds.indexOf(Number(chapterId));
-  const prevId = currentIndex > 0 ? allIds[currentIndex - 1] : null;
-  const nextId = currentIndex >= 0 && currentIndex < allIds.length - 1 ? allIds[currentIndex + 1] : null;
+const currentIndex = allIds.indexOf(Number(chapterId));
+const prevId = currentIndex > 0 ? allIds[currentIndex - 1] : null;
+const nextId = currentIndex >= 0 && currentIndex < allIds.length - 1 ? allIds[currentIndex + 1] : null;
+const latestChapterId = allIds[allIds.length - 1];
+
+const recapModal = document.getElementById('recapModal');
+const recapCloseBtn = document.getElementById('recapCloseBtn');
+const recapText = document.getElementById('recapText');
+
+if (chapter.recap && Number(chapterId) === latestChapterId) {
+  recapText.textContent = chapter.recap;
+  recapModal.classList.add('open');
+}
+recapCloseBtn.addEventListener('click', () => recapModal.classList.remove('open'));
+recapModal.addEventListener('click', (e) => { if (e.target === recapModal) recapModal.classList.remove('open'); });
 
   if (prevId) {
     prevBtn.addEventListener('click', () => { window.location.href = `chapter.html?ch=${prevId}`; });
