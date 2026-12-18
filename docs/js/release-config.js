@@ -1,3 +1,3 @@
 window.ProjectRoseReleaseConfig = {
-  6: "2026-12-20",
+  7: "2027-01-20",
 };
